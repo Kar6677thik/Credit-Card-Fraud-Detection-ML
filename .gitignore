@@ -1,0 +1,15 @@
+Ignore the following before pushing - note to myself
+
+# Virtual environment
+venv/
+
+# Plots and generated images
+app/static/plots/
+
+# Saved models
+models/
+
+# Python cache files
+src/__pycache__/
+
+# I think thats it?

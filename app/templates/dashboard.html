@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white rounded-lg shadow p-6">
+  <h2 class="text-xl font-semibold mb-2">Model Metrics</h2>
+  {% if loaded %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+    <div class="p-3 border rounded">
+      <div class="font-medium mb-1">Best Supervised</div>
+      <div>Name: {{ metrics.best_supervised.name }}</div>
+      <div>Threshold: {{ '%.4f'|format(metrics.best_supervised.threshold) }}</div>
+    </div>
+    <div class="p-3 border rounded">
+      <div class="font-medium mb-1">Scores (by model)</div>
+      <ul class="list-disc ml-5">
+        {% for k, v in metrics.supervised_models.items() %}
+          <li>{{ k }} — PR AUC: {{ '%.4f'|format(v.metrics.pr_auc) }}, F1: {{ '%.4f'|format(v.metrics.f1) }}, ROC AUC: {{ '%.4f'|format(v.metrics.roc_auc) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% else %}
+  <div class="text-red-700">Models not loaded. Train first.</div>
+  {% endif %}
+</div>
+
+<div class="mt-6 bg-white rounded-lg shadow p-6">
+  <h2 class="text-xl font-semibold mb-3">Plots</h2>
+  {% if plots %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for p in plots %}
+      <div class="border rounded p-2">
+        <img src="/static/{{ p }}" class="w-full h-auto" />
+        <div class="text-xs text-gray-600 mt-1 break-all">{{ p }}</div>
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-sm text-gray-600">No plots found. Train to generate plots.</div>
+  {% endif %}
+</div>
+{% endblock %}
