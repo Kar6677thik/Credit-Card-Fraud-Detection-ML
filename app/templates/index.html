@@ -1,35 +1,51 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="bg-white rounded-lg shadow p-6">
-  <h1 class="text-2xl font-semibold mb-2">Credit Card Fraud Detection</h1>
-  <p class="text-sm text-gray-600 mb-4">Train ML models on the Kaggle European cardholders dataset and run predictions via CSV upload or quick anomaly scoring using Amount/Time only.</p>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <div class="p-4 border rounded">
-      <div class="text-xs text-gray-500">Model status</div>
-      {% if loaded %}
-      <div class="text-green-700 font-medium">Loaded: {{ best_name }}</div>
-      <div class="text-xs">Threshold: {{ metrics.best_supervised.threshold }}</div>
-      {% else %}
-      <div class="text-red-700 font-medium">Not trained</div>
-      <div class="text-xs">Run training first.</div>
-      {% endif %}
-    </div>
-    <div class="p-4 border rounded">
-      <div class="text-xs text-gray-500">Quick actions</div>
-      <div class="mt-2 space-x-2">
-        <a href="/predict" class="inline-block px-3 py-1.5 bg-indigo-600 text-white text-sm rounded">Predict</a>
-        <a href="/dashboard" class="inline-block px-3 py-1.5 bg-gray-800 text-white text-sm rounded">Dashboard</a>
-        <a href="/sample" class="inline-block px-3 py-1.5 bg-gray-200 text-gray-900 text-sm rounded">Sample CSV</a>
+<section class="card">
+  <div class="badge">Real-time Fraud Intelligence</div>
+  <h1 class="section-title">Credit Card Fraud Detection</h1>
+  <p>Train ML models on the Kaggle European cardholders dataset and run predictions via CSV upload or quick anomaly scoring using only Amount and Time.</p>
+
+  <div class="card-grid three">
+    <div class="card">
+      <div class="status">
+        <span class="status-label">Model status</span>
+        {% if loaded %}
+        <span class="badge" style="justify-content:flex-start;">Active · {{ best_name }}</span>
+        <div class="metric-list compact">
+          <div class="metric-list-row">
+            <div class="metric-key">Threshold</div>
+            <div class="metric-value">{{ '%.4f'|format(metrics.best_supervised.threshold) }}</div>
+          </div>
+        </div>
+        {% else %}
+        <span class="badge alert" style="justify-content:flex-start;">Offline · Train models</span>
+        <p>Run the training pipeline to activate predictions.</p>
+        {% endif %}
       </div>
     </div>
-    <div class="p-4 border rounded">
-      <div class="text-xs text-gray-500">Notes</div>
-      <ul class="list-disc ml-5 text-sm">
-        <li>Supervised best model chosen by PR AUC & F1.</li>
-        <li>Anomaly models use only Amount and Time.</li>
-        <li>Plots available in Dashboard for reporting.</li>
-      </ul>
+
+    <div class="card">
+      <div class="status">
+        <span class="status-label">Quick actions</span>
+        <div class="button-group">
+          <a href="/predict" class="btn btn-primary">Predict</a>
+          <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+          <a href="/sample" class="btn btn-ghost">Sample CSV</a>
+        </div>
+        <p class="mt-sm">Download the curated sample CSV to validate the workflow end-to-end.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status">
+        <span class="status-label">Notes</span>
+        <ul class="normal">
+          <li>Supervised champion chosen via PR AUC + F1.</li>
+          <li>Anomaly detectors operate on Amount &amp; Time.</li>
+          <li>All plots accessible in the dashboard for reporting.</li>
+        </ul>
+      </div>
     </div>
   </div>
-</div>
+</section>
 {% endblock %}

@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Credit Fraud Detection</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
-<body class="bg-gray-50 text-gray-900">
-  <nav class="bg-white border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="/" class="text-lg font-semibold">Credit Fraud Detection</a>
-      <div class="space-x-4">
-        <a href="/" class="text-sm hover:underline">Home</a>
-        <a href="/predict" class="text-sm hover:underline">Predict</a>
-        <a href="/dashboard" class="text-sm hover:underline">Dashboard</a>
-        <a href="/sample" class="text-sm hover:underline">Sample CSV</a>
+<body>
+  <nav>
+    <div class="container navbar">
+      <a href="/" class="brand">Credit Fraud Detection</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/sample">Sample CSV</a>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto p-4">
-    {% block content %}{% endblock %}
+  <main>
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
   </main>
 
-  <footer class="max-w-6xl mx-auto p-4 text-xs text-gray-500">
-    Built with Flask + Tailwind
+  <footer class="footer">
+    <div class="container">Built with Flask</div>
   </footer>
 </body>
 </html>

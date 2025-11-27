@@ -1,4 +1,4 @@
-Ignore the following before pushing - note to myself
+# Ignore the following before pushing - note to myself
 
 # Virtual environment
 venv/
@@ -11,5 +11,7 @@ models/
 
 # Python cache files
 src/__pycache__/
+
+SystemArch.md
 
 # I think thats it?
